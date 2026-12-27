@@ -112,18 +112,20 @@ Potential deployment advantages include:
 
 ## 🏗️ Conceptual System Architecture
 
+
 ```mermaid
-flowchart TD
-    A[Student Query] --> B[FastAPI Microservice]
-    B --> C[Session Management and Authentication]
-    C --> D{Redis Cache Hit?}
-    D -->|Yes| E[Retrieve Cached Response]
-    D -->|No| F[LLM Processing Pipeline]
-    F --> G[Store Suitable Response in Redis]
-    G --> H[Deliver AI Response]
-    E --> H
-    H --> I[Student Interface]
+graph TD;
+    A["Student Query"] --> B["FastAPI Service"];
+    B --> C["Session Management"];
+    C --> D{"Cache Hit"};
+    D -->|Yes| E["Cached Response"];
+    D -->|No| F["LLM Processing"];
+    F --> G["Redis Cache"];
+    G --> H["Deliver Response"];
+    E --> H;
+    H --> I["Student Interface"];
 ```
+
 
 The conceptual workflow illustrates how asynchronous request processing and caching can reduce unnecessary LLM calls.
 
